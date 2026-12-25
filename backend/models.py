@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String
+
 from database import Base
-from sqlalchemy.dialects.sqlite import JSON
+
 
 class User(Base):
     __tablename__ = "user"
