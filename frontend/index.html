@@ -70,12 +70,6 @@
             left: -100px;
             visibility: hidden;
         }
-
-        .some-element {
-            -webkit-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
     </style>
 </head>
 
@@ -84,122 +78,18 @@
     <div class="fontPreload">.</div>
 
     <script src="js/libraries/phaser.min.js"></script>
-    
-
+    <script src="js/api.js"></script>
+    <script src="js/data/gameData.js"></script>
     <script src="js/LoginScene.js"></script>
     <script src="js/LoginInputScene.js"></script>
     <script src="js/SignupScene.js"></script>
-    <script src="js/BootScene_origin.js"></script>
-    <script src="js/HowToPlayScene.js"></script> 
+    <script src="js/BootScene.js"></script>
+    <script src="js/HowToPlayScene.js"></script>
     <script src="js/MyPageScene.js"></script>
-    <script src="js/DexScene.js"></script> 
-    
+    <script src="js/DexScene.js"></script>
     <script src="js/GameScene.js"></script>
-    
-    <script>
-
-        function enterFullscreen() {
-            const elem = document.documentElement;
-            if (elem.requestFullscreen) {
-                elem.requestFullscreen();
-            } else if (elem.webkitRequestFullscreen) {
-                elem.webkitRequestFullscreen();
-            }
-        }
-
-
-        document.addEventListener('touchstart', function () {
-            enterFullscreen();
-        }, { once: true });
-
-
-        window.addEventListener('resize', function () {
-            if (window.game && window.game.scale) {
-                window.game.scale.setParentSize(window.innerWidth, window.innerHeight);
-                window.game.scale.updateLayout();
-            }
-        });
-
-        window.addEventListener('orientationchange', function () {
-            setTimeout(function () {
-                if (window.game && window.game.scale) {
-                    window.game.scale.setParentSize(window.innerWidth, window.innerHeight);
-                    window.game.scale.updateLayout();
-                }
-            }, 100);
-        });
-    </script>
-
-    <script>
-
-        document.addEventListener('contextmenu', function (e) {
-            e.preventDefault();
-            return false;
-        });
-
-        document.addEventListener('copy', function (e) {
-            e.preventDefault();
-            return false;
-        });
-
-        document.addEventListener('cut', function (e) {
-            e.preventDefault();
-            return false;
-        });
-
-        document.addEventListener('paste', function (e) {
-            e.preventDefault();
-            return false;
-        });
-
-        document.addEventListener('selectstart', function (e) {
-            e.preventDefault();
-            return false;
-        });
-
-        document.addEventListener('dragstart', function (e) {
-            e.preventDefault();
-            return false;
-        });
-    </script>
-
-    <script>
-
-const config = {
-    type: Phaser.AUTO,
-    width: 400,
-    height: 800,
-    parent: 'game-container',
-    dom: {
-        createContainer: true
-    },
-    scene: [
-
-
-
-        BootScene, 
-        HowToPlayScene,
-        MyPageScene
-    ]
-};
-
-const game = new Phaser.Game(config);
-
-
-setTimeout(() => {
-    const shouldGoToBootScene = localStorage.getItem('returnToBootScene');
-    const isLoggedIn = localStorage.getItem('username') || localStorage.getItem('name');
-    
-    if (shouldGoToBootScene === 'true' && isLoggedIn) {
-        localStorage.removeItem('returnToBootScene');
-        game.scene.stop();
-        game.scene.start('BootScene');
-    } else if (isLoggedIn && !shouldGoToBootScene) {
-        game.scene.stop();
-        game.scene.start('BootScene');
-    }
-}, 50);
-</script>
+    <script src="js/ResultScene.js"></script>
+    <script src="js/main.js"></script>
 </body>
 
 </html>

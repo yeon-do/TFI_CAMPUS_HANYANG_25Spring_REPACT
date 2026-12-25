@@ -1,3 +1,4 @@
+# Forward API calls to the backend so the HTTPS site does not call it over plain HTTP
 [[redirects]]
   from = "/api/*"
   to = "http://43.201.253.146:8000/:splat"
