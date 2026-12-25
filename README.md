@@ -1,172 +1,174 @@
-# TFI_CAMPUS_HANYANG_25Spring_REPACT
+# Re:Fact (Re:팩트)
 
-## Re:Fact
+**An easy and fun waste-sorting game that helps protect the environment.**
 
-An easy and fun waste sorting game, **Re:Fact**, designed to help protect the environment.
+Re:Fact is a web game that teaches correct waste separation, starting with paper cartons.
+Team Re:Fact built it in the Tech for Impact Campus program (Hanyang University, Spring 2025) with **Refeely (리필리)**, a company that makes products in paper cartons.
 
-This project is a **gamification-based educational solution** developed in collaboration with **Refeely**, an eco-friendly packaging company.  
-It aims to promote correct waste separation and recycling practices, starting with paper cartons.
+▶️ **[Play the game](https://funny-pasca-8573bf.netlify.app/)** (best on a phone)
 
----
+![Title menu, sorting round, preprocessing round, quiz round, and result screen](docs/screenshots.png)
 
-## 🌱 Project Overview
+## Problem
 
-Re:Fact was inspired by the low recycling rate of paper cartons.  
-The project goes beyond simple information delivery — it helps users **learn and practice separation methods through gameplay**.
+Only **13%** of paper cartons are recycled, compared with **86.8%** of all waste. The team found a barrier at each step of waste separation:
 
----
+| Step | Barrier | Our answer |
+|---|---|---|
+| **Learn** | People don't know the right method or the value of recycling | A game that teaches how to separate waste |
+| **Prepare** | Cleaning and flattening is a hassle, with little motivation | Points linked to Refeely, and QR codes on products |
+| **Dispose** | Few collection points for items such as paper cartons | A link to a pickup service |
 
-## 💡 Problem Definition
+These barriers apply to many kinds of waste, not only paper cartons.
 
-- **Paper carton recycling rate:** 13% (compared to the overall rate of 86.8%)
-- **Causes:**
-  - Lack of awareness of correct separation and recycling value
-  - Complex disposal process and low motivation
-  - Insufficient collection infrastructure
+## How to play
 
-These issues are common across different types of waste, not just paper cartons.
+Move each falling item over the right bin: glass, paper, paper carton, can/metal, or plastic. You have three hearts.
 
----
+| Round type | What you do |
+|---|---|
+| **Sort** | Move the item with the arrow buttons or arrow keys |
+| **Preprocess, then sort** | Tap the item marked `!`, then press the on-screen arrow buttons in the order shown to rinse, dry, or flatten it |
+| **Two-choice quiz** | Choose general waste or food waste |
+| **Special round** | At the end of level 3, follow how paper cartons are recycled |
 
-## 🎮 Solution: The Re:Fact Game
+There are three levels with 14 rounds in total.
 
-### 1. Core Features
-- Waste sorting gameplay (5 categories: paper cartons, plastic, cans, etc.)
-- Missions to teach pre-processing actions (e.g., washing before disposal)
-- Quiz rounds to check recycling knowledge
+### Points
 
-### 2. Gameplay Flow
-1. Use arrow keys to sort waste.  
-2. For items requiring pre-treatment, input commands to learn correct handling.  
-3. Check your performance and earn points on **My Page**.
+1. Each round gives `100 × difficulty` (difficulty 1–3). The special round gives 500.
+2. The level score is the sum of its rounds.
+3. Final points = `level score × (60 s ÷ actual time)`. The game limits the time multiplier to 0.5–2.
 
-### 3. Point System
-- Points awarded based on difficulty level and completion time.  
-- Points can be exchanged for real Refeely Mall products.  
-- Scan product **QR codes** to launch the game and earn bonus points.
+## Implementation status
 
-### 4. Target Users & Use Scenarios
-- **Refeely customers:** Scan QR → Play → Earn points → Practice eco-friendly habits.  
-- **Elementary to high school students:** Use in classrooms → Learn → Encourage household participation.
+| Feature | Status |
+|---|---|
+| Three levels, all round types, scoring, How to Play | Done |
+| Sign-up and login | Done |
+| My Page (level and points) | Done, stored in the browser and reset on page reload |
+| Links to Refeely and the Kakao Makers pickup service | Done |
+| Collection book (도감) | Placeholder screen |
+| Saving scores to the server | API only; the game does not call it yet |
+| Spending points at Refeely Mall, bonus points from product QR codes | Proposed |
 
----
+## Impact
 
-## 🔗 Partnerships & Integrations
+In a user test with **49 players**:
 
-- **Refeely Mall:** Convert in-game points into real product purchases.  
-- **Schools / Educational Institutions:** Utilize the game as sustainability education content.
+- **75.5%** learned something new from the game.
+- **77.6%** said it helped them change their behavior.
+- Among players who were usually less active in environmental activities, **96.3%** said it helped them separate waste in daily life.
 
----
+We also interviewed two players from the target groups: a parent and a middle school student.
 
-## 📈 Impact & Expected Outcomes
+**Three-year goal:** raise the paper carton recycling rate by 1 percentage point, from 13% to 14%.
 
-- **75.5%** of users learned new information.  
-- **77.6%** reported improved eco-friendly behavior.  
-- Among low-awareness users, **96.3%** showed increased willingness to act.
+| | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| Increase in recycling rate | 0.34%p | 0.68%p | 1.00%p |
+| Recycling cost saved (vs. plastic) | ₩42M | ₩84M | ₩123M |
+| Households reached | 30,000 | 60,000 | 90,000 |
 
-### Three-Year Goals
-- Increase paper carton recycling rate from **13% → 14% (+1pp)**  
-- Save approximately **₩123 million** in recycling costs  
-- Reach **90,000 households** through environmental education
+<details>
+<summary>How we estimated this</summary>
 
----
+- 300 elementary schools (5% of about 6,000) × 100 practicing households each = 30,000 households a year
+- About 8 kg of milk cartons per household a year × 30,000 = 240 tons, or 0.34% of the 70,000 tons produced
+- Recycling cost: ₩360/kg for plastic − ₩185/kg for paper cartons = ₩175/kg saved
 
-## 🎮 Play the Game
+</details>
 
-[https://funny-pasca-8573bf.netlify.app/](https://funny-pasca-8573bf.netlify.app/)
+## Tech stack
 
----
+| Part | Tools |
+|---|---|
+| Frontend | JavaScript, Phaser 3, hosted on Netlify |
+| Backend | Python, FastAPI, SQLAlchemy, SQLite, bcrypt, JWT |
+| Server | AWS Lightsail (Ubuntu), Gunicorn + Uvicorn, port 8000 |
 
-## 🧪 User Testing Results
+## Run locally
 
-| Category | Percentage |
-|-----------|-------------|
-| Learned new information through gameplay | 75.5% |
-| Helped behavioral change in daily life | 77.6% |
-| Behavioral change in low-awareness users | 96.3% |
-
-> Positive responses were also confirmed through interviews with middle school students and parents.
-
----
-
-## 🛠️ Team Members
-
-| Name | Role | Major | Interests |
-|------|------|--------|-----------|
-| Ho-won Lee | PM | Electrical Engineering | AI-based Social Services |
-| Nam-ryeol Kim | FE | Future Mobility | Autonomous Driving |
-| Seung-hwan Shim | BE | Future Mobility | Computer Vision |
-| Do-yeon Park | FE | Mathematics | Data Mining |
-| Hee-jun Lee | UI/UX | Economics & Finance | Social Innovation Consulting |
-
----
-
-## 📎 Appendix
-
-### Point Calculation
-- **Score = Round score (100–300 by difficulty) + Time bonus**  
-- **Time bonus = (Average 60s / Actual time) × Score**
-
-### Impact Estimation
-- 30,000 elementary households → approx. **240 tons of recyclable waste** recovered annually  
-- Equivalent to **+0.34%p** of total paper carton production (70,000 tons)  
-- Long-term goal: **+1%p recycling rate increase**
-
----
-
-⚙️ Backend
-
-- **Framework:** FastAPI – A fast and modern Python web framework for RESTful APIs  
-- **Routing & Authentication:** OAuth2-based JWT system for user registration, login, and access control  
-- **Business Logic:**
-  - Manage user registration and login
-  - Record and retrieve game scores  
-- **Database:** SQLite – Lightweight local database storing user and score data  
-- **Deployment:** AWS Lightsail – Deployed on an Ubuntu-based instance  
-- **Documentation:** Swagger UI (FastAPI built-in) for API testing and visualization
-
----
-
-🖥️ Deployment
-
-- **Backend:** AWS Lightsail (FastAPI server deployed on Ubuntu instance)  
-- **Production setup:** Gunicorn + Uvicorn  
-- **Port:** 8000 opened for external API access  
+**Backend** (Python 3.11 or later)
 
 ```bash
-📁 backend/
+cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+The API runs at `http://localhost:8000`, with Swagger UI at `/docs`. The SQLite file `test.db` is created on the first run.
+
+On a server, set the `SECRET_KEY` environment variable. The default key is public and only for local use.
+
+**Frontend** (in a second terminal)
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+Open `http://localhost:5500`. Local pages call `http://localhost:8000`; the deployed site calls `/api`, which `netlify.toml` forwards to the server.
+
+### API
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/signup` | Create a user |
+| POST | `/login` | Check the password and return a JWT (valid for 60 minutes) |
+| POST | `/update-score` | Add to a user's total score. It does not check the JWT yet |
+
+## Project structure
+
+```text
+backend/
+├── main.py              # FastAPI app
+├── database.py          # SQLite connection and session
+├── models.py            # User table
+├── security.py          # Password hashing and JWT creation
 ├── domain/
-│   ├── user_router.py        # Defines API routes for user operations
-│   └── user_schema.py        # Pydantic models for request/response validation
-├── migrations/               # Alembic migration files
-├── .gitignore                # Files to exclude from Git
-├── alembic.ini               # Alembic configuration
-├── database.py               # SQLite connection and session management
-├── main.py                   # FastAPI entry point
-├── models.py                 # SQLAlchemy models
-├── security.py               # OAuth2 & JWT authentication logic
-├── test.db                   # SQLite database file
-├── test.sqbpro               # SQLite Browser project file
+│   ├── user_router.py   # API routes
+│   └── user_schema.py   # Request models
+├── test.sqbpro          # DB Browser for SQLite project
+└── requirements.txt
+frontend/
+├── index.html           # Page and script loading order
+├── netlify.toml         # /api proxy to the backend
+├── assets/              # Fonts and images
+└── js/
+    ├── main.js          # Phaser setup and scene list
+    ├── api.js           # Backend requests
+    ├── data/gameData.js # Levels, items, and messages
+    ├── LoginScene.js, LoginInputScene.js, SignupScene.js
+    ├── BootScene.js     # Title menu
+    ├── HowToPlayScene.js
+    ├── GameScene.js     # Gameplay
+    ├── ResultScene.js
+    ├── MyPageScene.js, DexScene.js
+    └── libraries/       # Phaser
 ```
 
-- **frontend:** javascript, Phasor3
+To add an item or change a message, edit `frontend/js/data/gameData.js`.
 
-```bash
-📁 frontend/
-├── assets/
-│   ├── fonts
-|   ├── images
-|   ├── item            
-│   └── startscene
-├── js/                      # implementation of game screens
-│   ├── BootScene.js
-|   ├── DexScene.js
-|   ├── GameScene.js
-|   ├── HowToPlayScene.js            
-|   ├── LoginInputScene.js            
-|   ├── LoginScene.js
-|   ├── MyPageScene.js         
-│   └── SignupScene.js         
-├── index.html                 
-├── netlify.tomi             # service for deployment and hosting
-```
+## Team
+
+| Name | Role | Major |
+|---|---|---|
+| Ho-won Lee (이호원) | PM | Electrical Engineering |
+| Nam-ryeol Kim (김남렬) | Frontend | Future Mobility |
+| Do-yeon Park (박도연) | Frontend | Mathematics |
+| Seung-hwan Shim (심승환) | Backend | Future Mobility |
+| Hee-jun Lee (이희준) | UI/UX, presentation | Economics & Finance, Social Innovation |
+
+This repository is a fork of the team repository, [techforimpact-archive/TFI_CAMPUS_HANYANG_25Spring_REPACT](https://github.com/techforimpact-archive/TFI_CAMPUS_HANYANG_25Spring_REPACT).
+
+## Sources
+
+- Overall recycling rate: Ministry of Environment, waste generation and treatment statistics
+- Paper carton recycling rate: Korea Resource Circulation Service Agency, 2023
+- Recycling cost: Enforcement Decree of the Act on the Promotion of Saving and Recycling of Resources, Annex 6
+- Milk consumption: Korea Milk Marketing Board
+
+Figures and survey results are from the team's final presentation (June 2025).
