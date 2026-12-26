@@ -161,10 +161,20 @@ To add an item or change a message, edit `frontend/js/data/gameData.js`.
 | Name | Role | Major |
 |---|---|---|
 | Ho-won Lee (이호원) | PM | Electrical Engineering |
-| Nam-ryeol Kim (김남렬) | Frontend | Future Mobility |
-| Do-yeon Park (박도연) | Frontend | Mathematics |
+| Nam-ryeol Kim (김남렬) | Backend (early stage), frontend support | Future Mobility |
+| Do-yeon Park (박도연) | Frontend lead | Mathematics |
 | Seung-hwan Shim (심승환) | Backend | Future Mobility |
 | Hee-jun Lee (이희준) | UI/UX, presentation | Economics & Finance, Social Innovation |
+
+### My role (Do-yeon Park)
+
+**Frontend lead**
+
+- Led the development of the nine game screens in JavaScript and Phaser 3, including gameplay, results, and My Page.
+- Turned the UI teammate's Figma designs into working screens, picking out and exporting the assets needed.
+- Connected sign-up and login to the FastAPI server together with the backend developer.
+
+With the whole team, I also worked on the idea, game details, impact estimates, and company meetings.
 
 This repository is a fork of the team repository, [techforimpact-archive/TFI_CAMPUS_HANYANG_25Spring_REPACT](https://github.com/techforimpact-archive/TFI_CAMPUS_HANYANG_25Spring_REPACT).
 
