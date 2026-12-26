@@ -45,7 +45,7 @@ There are three levels with 14 rounds in total.
 | Feature | Status |
 |---|---|
 | Three levels, all round types, scoring, How to Play | Done |
-| Sign-up and login | Done |
+| Sign-up and login | Built, but turned off: the game opens on the title menu because the backend server is offline |
 | My Page (level and points) | Done, stored in the browser and reset on page reload |
 | Links to Refeely and the Kakao Makers pickup service | Done |
 | Collection book (도감) | Placeholder screen |
@@ -111,6 +111,8 @@ python -m http.server 5500
 ```
 
 Open `http://localhost:5500`. Local pages call `http://localhost:8000`; the deployed site calls `/api`, which `netlify.toml` forwards to the server.
+
+The game itself runs without the backend. To use sign-up and login, start the backend and move `LoginScene` to the top of the scene list in `frontend/js/main.js`.
 
 ### API
 

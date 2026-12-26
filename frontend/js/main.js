@@ -17,12 +17,13 @@ const game = new Phaser.Game({
     dom: {
         createContainer: true,
     },
-    // The first scene starts automatically
+    // The first scene starts automatically. The game opens on the title menu so it can be played
+    // while the backend is off; to bring login back, move LoginScene to the top.
     scene: [
+        BootScene,
         LoginScene,
         SignupScene,
         LoginInputScene,
-        BootScene,
         HowToPlayScene,
         MyPageScene,
         GameScene,
